@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Tasks</h2>
+{% for t in tasks %}
+<div class="card mb-3">
+<div class="card-body">
+<h5>{{ t.title }}</h5>
+<p>{{ t.description }}</p>
+{% if t.image %}<img src="{{ t.image.url }}" style="max-width:200px">{% endif %}
+<p>Status: {{ t.completed }}</p>
+<a href="/tasks/{{ t.id }}/delete/" class="btn btn-danger">Delete</a>
+</div></div>
+{% empty %}
+<p>No tasks.</p>
+{% endfor %}
+{% endblock %}

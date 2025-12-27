@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Confirm Delete</h2>
+<p>{{ task.title }}</p>
+<form method="post">{% csrf_token %}
+<button class="btn btn-danger">Delete</button>
+</form>
+{% endblock %}
